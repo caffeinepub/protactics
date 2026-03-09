@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ProTactics Dark Theme - Tactical Command Center */
+    --background: 0.13 0.015 240;
+    --foreground: 0.94 0.01 240;
+    --card: 0.17 0.018 240;
+    --card-foreground: 0.94 0.01 240;
+    --popover: 0.18 0.02 240;
+    --popover-foreground: 0.94 0.01 240;
+    --primary: 0.75 0.19 145;
+    --primary-foreground: 0.1 0.02 145;
+    --secondary: 0.22 0.025 240;
+    --secondary-foreground: 0.85 0.01 240;
+    --muted: 0.2 0.02 240;
+    --muted-foreground: 0.58 0.015 240;
+    --accent: 0.65 0.22 145;
+    --accent-foreground: 0.1 0.02 145;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.025 240;
+    --input: 0.24 0.022 240;
+    --ring: 0.65 0.22 145;
+
+    /* Pitch specific */
+    --pitch-green: 0.38 0.13 148;
+    --pitch-green-dark: 0.3 0.12 148;
+    --pitch-line: 0.95 0.02 145;
+    --player-blue: 0.6 0.22 240;
+    --player-gk: 0.72 0.2 65;
+    --glow-green: 0.75 0.19 145;
+
+    --chart-1: 0.65 0.22 145;
+    --chart-2: 0.6 0.22 240;
+    --chart-3: 0.72 0.2 65;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.7 0.18 300;
+
+    --sidebar: 0.15 0.018 240;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.75 0.19 145;
+    --sidebar-primary-foreground: 0.1 0.02 145;
+    --sidebar-accent: 0.22 0.025 240;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 0.28 0.025 240;
+    --sidebar-ring: 0.65 0.22 145;
+  }
+
+  .dark {
+    --background: 0.13 0.015 240;
+    --foreground: 0.94 0.01 240;
+    --card: 0.17 0.018 240;
+    --card-foreground: 0.94 0.01 240;
+    --popover: 0.18 0.02 240;
+    --popover-foreground: 0.94 0.01 240;
+    --primary: 0.75 0.19 145;
+    --primary-foreground: 0.1 0.02 145;
+    --secondary: 0.22 0.025 240;
+    --secondary-foreground: 0.85 0.01 240;
+    --muted: 0.2 0.02 240;
+    --muted-foreground: 0.58 0.015 240;
+    --accent: 0.65 0.22 145;
+    --accent-foreground: 0.1 0.02 145;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.025 240;
+    --input: 0.24 0.022 240;
+    --ring: 0.65 0.22 145;
+
+    --chart-1: 0.65 0.22 145;
+    --chart-2: 0.6 0.22 240;
+    --chart-3: 0.72 0.2 65;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.7 0.18 300;
+
+    --sidebar: 0.15 0.018 240;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.75 0.19 145;
+    --sidebar-primary-foreground: 0.1 0.02 145;
+    --sidebar-accent: 0.22 0.025 240;
+    --sidebar-accent-foreground: 0.85 0.01 240;
+    --sidebar-border: 0.28 0.025 240;
+    --sidebar-ring: 0.65 0.22 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--muted-foreground));
+}
+
+/* Pitch noise grain texture overlay */
+.pitch-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Player node animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px 2px oklch(0.65 0.22 145 / 0.4); }
+  50% { box-shadow: 0 0 18px 6px oklch(0.65 0.22 145 / 0.7); }
+}
+
+.player-selected {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+/* Prevent text selection during drag */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
